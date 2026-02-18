@@ -1,0 +1,66 @@
+# Soulmates Theme - Chinese (Simplified)
+valaxy_theme_soulmates: Valaxy 主题 Soulmates
+
+nav:
+  home: 首页
+  milestones: 大事件
+  gallery: 照片集
+  bucketlist: 愿望清单
+
+home:
+  love_timer: 我们已经相爱
+  days: 天
+  hours: 时
+  mins: 分
+  secs: 秒
+
+milestones:
+  title: 大事件记录
+  subtitle: 记录我们每一个重要时刻
+  empty: 还没有记录任何大事件
+  empty_hint: "创建 layout: milestone 的文章"
+  importance_high: 重要
+  view_details: 查看详情
+  view_full_post: 查看完整文章
+
+gallery:
+  title: 照片集
+  subtitle: 定格每一个美好瞬间
+  empty: 还没有添加任何照片
+  empty_hint: "创建 layout: gallery 的文章"
+
+bucketlist:
+  title: 愿望清单
+  subtitle: 一起完成想做的事
+  progress: 完成进度
+  completed: 已完成
+  pending: 待完成
+  filter_all: 全部
+  filter_todo: 待办
+  filter_done: 已完成
+  empty: 还没有添加任何愿望
+  empty_hint: "创建 layout: bucketlist 的文章"
+  priority_high: 优先
+  priority_normal: 一般
+  priority_low: 稍后
+  completed_on: 完成于
+  target_date: 目标
+  added_on: 添加于
+  view_details: 查看详情
+  view_full_post: 查看完整文章
+  no_todo: 没有待办事项
+  no_done: 没有已完成的事项
+
+footer:
+  powered_by: 由
+  and: 和
+
+404:
+  title: 页面未找到
+  back: 返回
+
+dark_mode:
+  toggle: 切换深色模式
+
+post:
+  back: 返回

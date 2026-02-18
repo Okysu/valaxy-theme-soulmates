@@ -1,0 +1,228 @@
+import React, { useState, useEffect } from 'react';
+import { Heart, Camera, Calendar, List, ChevronRight, Settings } from 'lucide-react';
+
+// --- 模拟 Valaxy 主题配置 (Theme Config) ---
+const themeConfig = {
+  couple: {
+    partner1: {
+      name: "男孩",
+      avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Felix",
+    },
+    partner2: {
+      name: "女孩",
+      avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Anya",
+    },
+    startDate: "2023-05-20", // 恋爱起始时间
+    reverseAvatars: false,    // 是否反转头像位置
+  },
+  siteTitle: "Soulmates | 我们的恋爱日志",
+};
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('home');
+  const [timeElapsed, setTimeElapsed] = useState({ days: 0, hours: 0, mins: 0, secs: 0 });
+
+  // 恋爱计时器逻辑
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const start = new Date(themeConfig.couple.startDate);
+      const now = new Date();
+      const diff = now - start;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / 1000 / 60) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      setTimeElapsed({ days, hours, mins, secs });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const { partner1, partner2, reverseAvatars } = themeConfig.couple;
+
+  return (
+    <div className="min-h-screen bg-rose-50 text-slate-800 font-sans selection:bg-rose-200">
+      {/* 顶部导航条 (选项卡式) */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/70 backdrop-blur-md border-b border-rose-100 px-6 h-16 flex items-center justify-between">
+        <div className="flex items-center gap-2 font-bold text-rose-500">
+          <Heart className="fill-current" size={20} />
+          <span>Soulmates</span>
+        </div>
+        
+        <div className="flex gap-1 bg-rose-100/50 p-1 rounded-full">
+          {[
+            { id: 'home', icon: Heart, label: '首页' },
+            { id: 'milestones', icon: Calendar, label: '大事件' },
+            { id: 'gallery', icon: Camera, label: '照片集' },
+            { id: 'bucketlist', icon: List, label: '一起做的事' },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`flex items-center gap-2 px-4 py-1.5 rounded-full transition-all text-sm font-medium ${
+                activeTab === tab.id 
+                ? 'bg-white text-rose-500 shadow-sm' 
+                : 'text-slate-500 hover:text-rose-400'
+              }`}
+            >
+              <tab.icon size={16} />
+              <span className="hidden sm:inline">{tab.label}</span>
+            </button>
+          ))}
+        </div>
+        
+        <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 hover:bg-slate-200 cursor-pointer transition-colors">
+          <Settings size={18} />
+        </div>
+      </nav>
+
+      {/* 内容区域 */}
+      <main className="pt-16 h-screen overflow-hidden">
+        {activeTab === 'home' && (
+          <div className="h-full flex flex-col items-center justify-center relative overflow-hidden">
+            {/* 背景装饰 */}
+            <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-rose-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+            <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+
+            <div className={`flex items-center gap-8 mb-12 z-10 ${reverseAvatars ? 'flex-row-reverse' : 'flex-row'}`}>
+              <div className="text-center">
+                <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-full border-4 border-white shadow-xl overflow-hidden mb-4 hover:scale-105 transition-transform bg-white">
+                  <img src={partner1.avatar} alt={partner1.name} className="w-full h-full object-cover" />
+                </div>
+                <p className="font-bold text-lg">{partner1.name}</p>
+              </div>
+
+              <div className="flex flex-col items-center gap-2">
+                <Heart className="text-rose-500 fill-rose-500 animate-pulse" size={32} />
+                <div className="h-px w-12 bg-rose-200"></div>
+              </div>
+
+              <div className="text-center">
+                <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-full border-4 border-white shadow-xl overflow-hidden mb-4 hover:scale-105 transition-transform bg-white">
+                  <img src={partner2.avatar} alt={partner2.name} className="w-full h-full object-cover" />
+                </div>
+                <p className="font-bold text-lg">{partner2.name}</p>
+              </div>
+            </div>
+
+            <div className="text-center z-10">
+              <h2 className="text-slate-500 uppercase tracking-[0.2em] text-sm mb-4">We have been in love for</h2>
+              <div className="flex gap-4 sm:gap-8 items-baseline">
+                <div className="flex flex-col">
+                  <span className="text-5xl sm:text-7xl font-black text-rose-500">{timeElapsed.days}</span>
+                  <span className="text-xs text-slate-400 font-bold uppercase">Days</span>
+                </div>
+                <span className="text-3xl font-light text-rose-200">:</span>
+                <div className="flex flex-col">
+                  <span className="text-3xl sm:text-5xl font-bold text-rose-400">{String(timeElapsed.hours).padStart(2, '0')}</span>
+                  <span className="text-xs text-slate-400 font-bold uppercase">Hours</span>
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-3xl sm:text-5xl font-bold text-rose-400">{String(timeElapsed.mins).padStart(2, '0')}</span>
+                  <span className="text-xs text-slate-400 font-bold uppercase">Mins</span>
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-3xl sm:text-5xl font-bold text-rose-300">{String(timeElapsed.secs).padStart(2, '0')}</span>
+                  <span className="text-xs text-slate-400 font-bold uppercase">Secs</span>
+                </div>
+              </div>
+              <p className="mt-12 text-slate-400 italic">"每一天，都比昨天更爱你。"</p>
+            </div>
+          </div>
+        )}
+
+        {/* 其它页面使用滚动视图 */}
+        {activeTab !== 'home' && (
+          <div className="h-full overflow-y-auto px-6 py-12 flex justify-center">
+            <div className="max-w-4xl w-full">
+              {activeTab === 'milestones' && (
+                <section>
+                  <h1 className="text-3xl font-bold mb-8 flex items-center gap-3">
+                    <Calendar className="text-rose-500" /> 大事件记录
+                  </h1>
+                  <div className="space-y-8 border-l-2 border-rose-100 ml-4 pl-8 relative">
+                    {[
+                      { date: '2024-02-14', title: '第一次一起过情人节', desc: '在海边的餐厅吃了晚餐，你送了我一束红玫瑰。' },
+                      { date: '2023-12-25', title: '我们的第一个圣诞节', desc: '一起拼了一整晚的乐高，虽然最后还没拼完。' },
+                      { date: '2023-05-20', title: '正式在一起的日子', desc: '在那个夏天的夜晚，我们决定余生一起走。' },
+                    ].map((m, i) => (
+                      <div key={i} className="relative">
+                        <div className="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-rose-500 border-4 border-rose-50 shadow"></div>
+                        <span className="text-sm font-bold text-rose-300 mb-1 block">{m.date}</span>
+                        <h3 className="text-xl font-bold text-slate-700 mb-2">{m.title}</h3>
+                        <p className="text-slate-500 leading-relaxed bg-white p-4 rounded-2xl shadow-sm border border-rose-50">{m.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {activeTab === 'gallery' && (
+                <section>
+                  <h1 className="text-3xl font-bold mb-8 flex items-center gap-3">
+                    <Camera className="text-rose-500" /> 照片集
+                  </h1>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    {[1, 2, 3, 4, 5, 6].map(i => (
+                      <div key={i} className="aspect-square bg-white p-2 rounded-xl shadow-sm border border-rose-50 hover:rotate-2 transition-transform cursor-pointer">
+                        <div className="w-full h-full bg-rose-50 rounded-lg overflow-hidden flex items-center justify-center text-rose-200">
+                          <Camera size={32} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {activeTab === 'bucketlist' && (
+                <section>
+                  <h1 className="text-3xl font-bold mb-8 flex items-center gap-3">
+                    <List className="text-rose-500" /> 愿望清单
+                  </h1>
+                  <div className="grid gap-4">
+                    {[
+                      { task: '一起去看一场演唱会', done: true },
+                      { task: '去北极看一次极光', done: false },
+                      { task: '一起养一只金毛', done: false },
+                      { task: '学会一起做三道拿手菜', done: true },
+                    ].map((item, i) => (
+                      <div key={i} className={`flex items-center justify-between p-5 rounded-2xl border ${item.done ? 'bg-rose-50/50 border-rose-100 opacity-70' : 'bg-white border-slate-100 shadow-sm'}`}>
+                        <span className={`text-lg ${item.done ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}`}>
+                          {item.task}
+                        </span>
+                        {item.done ? (
+                          <div className="bg-rose-500 text-white rounded-full p-1"><ChevronRight size={16} /></div>
+                        ) : (
+                          <div className="w-6 h-6 rounded-full border-2 border-slate-200"></div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+            </div>
+          </div>
+        )}
+      </main>
+
+      {/* 自定义动画 (注入到全局) */}
+      <style dangerouslySetInnerHTML={{ __html: `
+        @keyframes blob {
+          0% { transform: translate(0px, 0px) scale(1); }
+          33% { transform: translate(30px, -50px) scale(1.1); }
+          66% { transform: translate(-20px, 20px) scale(0.9); }
+          100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob {
+          animation: blob 7s infinite;
+        }
+        .animation-delay-2000 {
+          animation-delay: 2s;
+        }
+      `}} />
+    </div>
+  );
+};
+
+export default App;

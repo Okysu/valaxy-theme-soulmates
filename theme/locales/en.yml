@@ -1,0 +1,66 @@
+# Soulmates Theme - English
+valaxy_theme_soulmates: Valaxy Theme Soulmates
+
+nav:
+  home: Home
+  milestones: Milestones
+  gallery: Gallery
+  bucketlist: Bucket List
+
+home:
+  love_timer: We have been in love for
+  days: Days
+  hours: Hours
+  mins: Mins
+  secs: Secs
+
+milestones:
+  title: Our Milestones
+  subtitle: Recording every important moment
+  empty: No milestones recorded yet
+  empty_hint: "Create posts with layout: milestone"
+  importance_high: Important
+  view_details: View Details
+  view_full_post: View Full Post
+
+gallery:
+  title: Photo Gallery
+  subtitle: Capturing every beautiful moment
+  empty: No photos added yet
+  empty_hint: "Create posts with layout: gallery"
+
+bucketlist:
+  title: Bucket List
+  subtitle: Things we want to do together
+  progress: Progress
+  completed: Completed
+  pending: Pending
+  filter_all: All
+  filter_todo: To Do
+  filter_done: Done
+  empty: No wishes added yet
+  empty_hint: "Create posts with layout: bucketlist"
+  priority_high: High
+  priority_normal: Normal
+  priority_low: Low
+  completed_on: Completed on
+  target_date: Target
+  added_on: Added on
+  view_details: View Details
+  view_full_post: View Full Post
+  no_todo: No pending items
+  no_done: No completed items
+
+footer:
+  powered_by: Powered by
+  and: "&"
+
+404:
+  title: Page Not Found
+  back: Go Back
+
+dark_mode:
+  toggle: Toggle Dark Mode
+
+post:
+  back: Go Back

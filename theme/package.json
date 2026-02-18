@@ -1,0 +1,34 @@
+{
+  "name": "valaxy-theme-soulmates",
+  "type": "module",
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.24.0",
+  "author": {
+    "email": "",
+    "name": "Soulmates Theme Author",
+    "url": ""
+  },
+  "homepage": "https://github.com/valaxyjs/valaxy-theme-soulmates",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/valaxyjs/valaxy-theme-soulmates"
+  },
+  "keywords": [
+    "valaxy",
+    "theme",
+    "soulmates",
+    "couple",
+    "love",
+    "vue"
+  ],
+  "main": "client/index.ts",
+  "types": "types/index.d.ts",
+  "dependencies": {
+    "@iconify-json/ant-design": "catalog:",
+    "@iconify-json/ri": "catalog:",
+    "@iconify-json/simple-icons": "catalog:"
+  },
+  "devDependencies": {
+    "valaxy": "catalog:"
+  }
+}

@@ -1,0 +1,37 @@
+@use 'sass:map';
+
+// common
+$common: () !default;
+$common: map.merge((), $common);
+
+// Soulmates Theme Colors
+$light: (
+  'c-brand': #f43f5e,
+  'c-brand-light': #fb7185,
+  'c-link': 'var(--sm-c-brand)',
+
+  'c-text': #1e293b,
+  'c-text-light': #475569,
+
+  'c-bg': #fff1f2,
+  'c-bg-light': #fff,
+  'c-bg-soft': #fce7f3,
+) !default;
+$light: map.merge((), $light);
+
+$dark: (
+  'c-brand': #fb7185,
+  'c-brand-light': #f43f5e,
+  'c-link': 'var(--sm-c-brand)',
+
+  'c-text': #f1f5f9,
+  'c-text-light': #cbd5e1,
+
+  'c-bg': #0f172a,
+  'c-bg-light': #1e293b,
+  'c-bg-soft': #1e293b,
+) !default;
+$dark: map.merge((), $dark);
+
+$z-index: () !default;
+$z-index: map.merge((), $z-index);
